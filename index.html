@@ -493,6 +493,8 @@ nav {
 .btn-yt:hover { background: rgba(255,0,0,0.2); border-color: #ff4444; }
 .btn-ig { background: rgba(225,48,108,0.1); border: 1px solid rgba(225,48,108,0.3); color: #e1306c; }
 .btn-ig:hover { background: rgba(225,48,108,0.2); border-color: #e1306c; }
+.btn-pres { background: rgba(184,242,64,0.1); border: 1px solid rgba(184,242,64,0.35); color: #b8f240; }
+.btn-pres:hover { background: rgba(184,242,64,0.2); border-color: #b8f240; }
 
 /* ===== SECONDARY HERO BUTTON ===== */
 .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -819,6 +821,7 @@ function openModal(id, skipHash) {
       <div class="modal-links">
         ${p.youtube ? `<a href="${p.youtube}" target="_blank" class="modal-link-btn btn-yt">▶ شاهد على يوتيوب</a>` : ''}
         ${p.instagram ? `<a href="${p.instagram}" target="_blank" class="modal-link-btn btn-ig">📸 إنستغرام</a>` : ''}
+        ${p.presentation ? `<a href="${p.presentation}" target="_blank" rel="noopener" class="modal-link-btn btn-pres">🎞️ شاهد العرض التقديمي</a>` : ''}
       </div>
     </div>`;
   document.getElementById('modalOverlay').classList.add('open');
