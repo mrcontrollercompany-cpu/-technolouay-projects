@@ -9,15 +9,15 @@
   --bg: #050810;
   --bg2: #090e1a;
   --bg3: #0d1526;
-  --accent: #00d4ff;
-  --accent2: #7c3aed;
-  --accent3: #06ffa5;
+  --accent: #38b6ff;
+  --accent2: #2f6bff;
+  --accent3: #8fdcff;
   --danger: #ff6b6b;
-  --text: #e2e8f0;
-  --muted: #64748b;
+  --text: #cfe6ff;
+  --muted: #7fa3cc;
   --card-bg: rgba(13,21,38,0.8);
-  --border: rgba(0,212,255,0.15);
-  --border-hover: rgba(0,212,255,0.4);
+  --border: rgba(56,182,255,0.15);
+  --border-hover: rgba(56,182,255,0.4);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -36,8 +36,8 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(56,182,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,182,255,0.03) 1px, transparent 1px);
   background-size: 60px 60px;
   pointer-events: none;
   z-index: 0;
@@ -64,7 +64,7 @@ nav {
   font-weight: 700;
   color: var(--accent);
   letter-spacing: 2px;
-  text-shadow: 0 0 20px rgba(0,212,255,0.5);
+  text-shadow: 0 0 20px rgba(56,182,255,0.5);
   cursor: pointer;
   text-decoration: none;
 }
@@ -88,7 +88,7 @@ nav {
 .detail-inner { max-width: 880px; margin: 0 auto; }
 
 .detail-hero {
-  background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(124,58,237,0.08));
+  background: linear-gradient(135deg, rgba(56,182,255,0.08), rgba(47,107,255,0.08));
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 34px 30px;
@@ -144,7 +144,7 @@ nav {
 .details-row .dt-label {
   width: 160px; flex-shrink: 0; padding: 14px 18px;
   font-size: 0.82rem; font-weight: 700; color: var(--accent);
-  background: rgba(0,212,255,0.04);
+  background: rgba(56,182,255,0.04);
   display: flex; align-items: center; gap: 8px;
 }
 .details-row .dt-value { flex: 1; padding: 14px 18px; font-size: 0.87rem; color: var(--text); line-height: 1.8; }
@@ -164,7 +164,7 @@ nav {
 .skills-list li .check { color: var(--accent3); font-weight: 900; flex-shrink: 0; }
 .skills-summary {
   margin-top: 14px; padding: 14px 18px;
-  background: rgba(6,255,165,0.06); border: 1px solid rgba(6,255,165,0.25);
+  background: rgba(143,220,255,0.06); border: 1px solid rgba(143,220,255,0.25);
   border-radius: 10px; font-size: 0.88rem; color: var(--accent3); line-height: 1.8; font-weight: 600;
 }
 
@@ -178,7 +178,7 @@ nav {
 .time-card .t-value { font-family: 'Cairo', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--text); direction: ltr; }
 .time-note {
   display: flex; align-items: flex-start; gap: 10px;
-  background: rgba(0,212,255,0.05); border: 1px solid var(--border);
+  background: rgba(56,182,255,0.05); border: 1px solid var(--border);
   border-radius: 10px; padding: 12px 16px;
   font-size: 0.85rem; color: var(--muted); line-height: 1.8;
 }
@@ -196,8 +196,8 @@ nav {
 /* Price */
 .price-banner {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-  background: linear-gradient(135deg, rgba(6,255,165,0.1), rgba(0,212,255,0.06));
-  border: 1px solid rgba(6,255,165,0.3);
+  background: linear-gradient(135deg, rgba(143,220,255,0.1), rgba(56,182,255,0.06));
+  border: 1px solid rgba(143,220,255,0.3);
   border-radius: 14px;
   padding: 22px 26px;
 }
@@ -213,7 +213,7 @@ nav {
   display: inline-flex; align-items: center; gap: 8px;
   transition: all 0.3s; white-space: nowrap;
 }
-.btn-register:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(6,255,165,0.3); }
+.btn-register:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(143,220,255,0.3); }
 
 /* Rules / notes box */
 .notes-box {

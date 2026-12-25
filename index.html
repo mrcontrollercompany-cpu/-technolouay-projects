@@ -3,21 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TechnoLouay Academy</title>
+<title>TechnoLouay Academy | مشاريع هندسية ودورات Arduino وPLC</title>
+<meta name="description" content="أكاديمية TechnoLouay: تصميم وتنفيذ مشاريع التخرج الهندسية، وتدريب عملي في Arduino وESP32 وPLC والذكاء الاصطناعي.">
+<meta name="theme-color" content="#050810">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://technolouayacademy.com/">
+<meta property="og:title" content="TechnoLouay Academy">
+<meta property="og:description" content="مشاريع هندسية ذكية ودورات عملية في Arduino وESP32 وPLC والذكاء الاصطناعي.">
+<meta property="og:image" content="https://technolouayacademy.com/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #050810;
   --bg2: #090e1a;
   --bg3: #0d1526;
-  --accent: #00d4ff;
-  --accent2: #7c3aed;
-  --accent3: #06ffa5;
-  --text: #e2e8f0;
-  --muted: #64748b;
+  --accent: #38b6ff;
+  --accent2: #2f6bff;
+  --accent3: #8fdcff;
+  --text: #cfe6ff;
+  --muted: #7fa3cc;
   --card-bg: rgba(13,21,38,0.8);
-  --border: rgba(0,212,255,0.15);
-  --border-hover: rgba(0,212,255,0.4);
+  --border: rgba(56,182,255,0.15);
+  --border-hover: rgba(56,182,255,0.4);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,28 +42,16 @@ body {
   min-height: 100vh;
 }
 
-#particles {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(56,182,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,182,255,0.03) 1px, transparent 1px);
   background-size: 60px 60px;
   pointer-events: none;
   z-index: 0;
-  animation: gridMove 20s linear infinite;
-}
-@keyframes gridMove {
-  0% { background-position: 0 0; }
-  100% { background-position: 60px 60px; }
 }
 
 /* ===== NAV ===== */
@@ -62,7 +61,7 @@ nav {
   z-index: 100;
   padding: 16px 40px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   background: rgba(5,8,16,0.85);
   backdrop-filter: blur(20px);
@@ -74,179 +73,79 @@ nav {
   font-weight: 700;
   color: var(--accent);
   letter-spacing: 2px;
-  text-shadow: 0 0 20px rgba(0,212,255,0.5);
+  text-shadow: 0 0 20px rgba(56,182,255,0.5);
   cursor: pointer;
   text-decoration: none;
 }
 .logo span { color: var(--accent3); }
 
 /* ===== HERO ===== */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 120px 20px 60px;
-  overflow: hidden;
-  z-index: 1;
-}
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-}
-.orb-1 {
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(0,212,255,0.15), transparent 70%);
-  top: -100px; right: -100px;
-  animation: float1 8s ease-in-out infinite;
-}
-.orb-2 {
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(124,58,237,0.18), transparent 70%);
-  bottom: -50px; left: -50px;
-  animation: float2 10s ease-in-out infinite;
-}
-.orb-3 {
-  width: 350px; height: 350px;
-  background: radial-gradient(circle, rgba(6,255,165,0.1), transparent 70%);
-  top: 40%; left: 50%;
-  transform: translate(-50%, -50%);
-  animation: float3 7s ease-in-out infinite;
-}
-@keyframes float1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-30px,30px) scale(1.1)} }
-@keyframes float2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(30px,-30px) scale(1.15)} }
-@keyframes float3 { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-45%,-55%) scale(1.2)} }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+nav { background: linear-gradient(rgba(3,5,10,.85), transparent); backdrop-filter: none; border-bottom: 0; transition: background .3s; }
+nav.solid { background: linear-gradient(rgba(3,5,10,.96) 55%, rgba(3,5,10,.75) 80%, transparent); }
+.hero { position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #020409; display: flex; align-items: center; padding: 90px max(40px, calc((100vw - 1360px) / 2)) 60px; }
+.media { position: absolute; inset: 0; overflow: hidden; }
+.media video, .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero .media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to left, rgba(2,4,9,.9) 8%, rgba(2,4,9,.6) 38%, transparent 60%), linear-gradient(to top, #050810, transparent 22%); }
+.hero-content { position: relative; z-index: 2; width: min(46%, 580px); }
+.hero-content > * { transition: opacity .9s, transform 1.1s cubic-bezier(.16,.8,.24,1); }
+.hero-content > * { animation: rise 1s cubic-bezier(.16,.8,.24,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+#introVideo { opacity: 0; transition: opacity .5s; }
+#introVideo.on { opacity: 1; }
+.cut { position: absolute; inset: 0; z-index: 1; background: #bfe6ff; opacity: 0; pointer-events: none; }
+#soundBtn.wait { animation: call 1.8s ease-in-out infinite; }
+@keyframes call { 50% { border-color: #a6dcff; box-shadow: 0 0 0 5px rgba(86,176,255,.22); } }
+.hero-content > :nth-child(2) { animation-delay: .15s; }
+.hero-content > :nth-child(3) { animation-delay: .3s; }
+.hero-title { font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+.hero-title .brand { display: block; direction: ltr; text-align: right; font-family: 'Orbitron', monospace; font-size: clamp(2rem, 4.4vw, 4rem); color: #2ea3ff; }
+.hero-title .brand b { font-weight: 900; color: #7cd0ff; }
+.hero-title .brand i { font-style: normal; color: #c4e8ff; }
+.hero-desc { font-size: clamp(1rem, 1.3vw, 1.2rem); color: #a9d4fb; line-height: 1.9; margin-bottom: 32px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-explore, .btn-secondary { padding: 13px 28px; border-radius: 6px; border: 1px solid transparent; font: 700 1.02rem 'Cairo', sans-serif; text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.btn-explore { background: #2ea3ff; color: #021124; }
+.btn-explore:hover { background: #7cd0ff; }
+.btn-secondary { color: #a6dcff; border-color: rgba(86,176,255,.5); background: rgba(6,20,44,.55); }
+.btn-secondary:hover { border-color: #a6dcff; color: #dff3ff; }
+.more-wrap { text-align: center; margin-top: 36px; }
+.more-wrap[hidden] { display: none; }
+.sound-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 16px; border: 1px solid rgba(86,176,255,.5); border-radius: 6px; background: rgba(6,20,44,.55); color: #a6dcff; font: 700 .88rem 'Cairo', sans-serif; cursor: pointer; }
+.sound-btn:hover { border-color: #a6dcff; }
+.sound-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sound-btn .waves { opacity: .2; }
+.sound-btn[aria-pressed=true] .waves { opacity: 1; }
 
-.hero-content { position: relative; z-index: 2; max-width: 880px; }
+/* ===== مشاهد التمرير ===== */
+.reel { position: relative; z-index: 1; height: 220vh; background: #020409; }
+.reel-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.reel .media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to left, rgba(2,4,9,.78), transparent 42%), linear-gradient(to top, #050810, transparent 30%, transparent 78%, #050810); }
+.reel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reel-text { position: absolute; z-index: 2; bottom: 12vh; right: max(40px, calc((100vw - 1360px) / 2)); max-width: 520px; will-change: opacity, transform; }
+.reel-text h2 { font-size: clamp(1.8rem, 4.2vw, 3.6rem); font-weight: 900; line-height: 1.25; margin-bottom: 10px; color: #5cbcff; }
+.reel[data-frames=dog] .reel-text h2 { color: #8fdcff; }
+.reel-text p { color: #b4dafc; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.9; margin-bottom: 20px; }
+.reel-text a { display: inline-block; }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 22px;
-  border: 1px solid rgba(0,212,255,0.3);
-  border-radius: 100px;
-  font-size: 0.82rem;
-  color: var(--accent);
-  background: rgba(0,212,255,0.05);
-  margin-bottom: 32px;
-  letter-spacing: 0.5px;
-  animation: fadeDown 0.8s ease both;
-  box-shadow: 0 0 30px rgba(0,212,255,0.1);
+@media (max-width: 900px) {
+  #introVideo { object-position: 44% 50% !important; }
+  .hero { align-items: flex-end; padding: 80px 20px 44px; }
+  .hero .media { bottom: 34%; }
+  .hero .media video, .hero .media img { object-position: 15% 50%; }
+  .hero .media::after { background: linear-gradient(to top, #020409 2%, transparent 40%); }
+  .hero-content { width: 100%; max-width: 600px; margin: 0 auto; text-align: center; }
+  .hero-title .brand { text-align: center; font-size: clamp(1.8rem, 8.4vw, 3.2rem); }
+  .hero-desc { margin-bottom: 22px; line-height: 1.75; }
+  .hero-cta { justify-content: center; }
+  .btn-explore { flex: 1 1 100%; text-align: center; }
+  .btn-secondary { flex: 1 1 40%; text-align: center; padding-inline: 12px; }
+  .more-wrap .btn-secondary, .reel-text .btn-secondary { padding-inline: 28px; }
+  .reel-text { right: 20px; left: 20px; bottom: 14vh; }
+  .reel .media::after { background: linear-gradient(to top, #050810, transparent 18%); }
+  #soundBtn { padding: 6px 12px; }
+  #soundBtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-.hero-badge .spark { animation: sparkle 1.5s ease-in-out infinite; }
-@keyframes sparkle { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.2)} }
-
-.hero-title { font-family: 'Orbitron', monospace; font-weight: 900; line-height: 1.15; margin-bottom: 24px; }
-.hero-title .welcome {
-  display: block;
-  font-family: 'Cairo', sans-serif;
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-  color: var(--muted);
-  font-weight: 400;
-  margin-bottom: 14px;
-  animation: fadeDown 0.8s 0.15s ease both;
-}
-.hero-title .brand {
-  font-size: clamp(2.2rem, 7vw, 4.5rem);
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  display: block;
-  animation: fadeDown 0.8s 0.3s ease both, shimmer 4s linear infinite;
-}
-@keyframes shimmer { to { background-position: 200% center; } }
-
-.hero-desc {
-  font-size: clamp(0.95rem, 2vw, 1.15rem);
-  color: var(--muted);
-  line-height: 1.9;
-  max-width: 660px;
-  margin: 0 auto 20px;
-  animation: fadeDown 0.8s 0.45s ease both;
-}
-.hero-desc strong { color: var(--accent); font-weight: 600; }
-
-.hero-tech {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 44px;
-  animation: fadeDown 0.8s 0.6s ease both;
-}
-.tech-chip {
-  padding: 6px 16px;
-  background: rgba(0,212,255,0.06);
-  border: 1px solid rgba(0,212,255,0.2);
-  border-radius: 100px;
-  font-size: 0.8rem;
-  color: var(--accent);
-  font-family: 'Orbitron', monospace;
-  transition: all 0.3s;
-}
-.tech-chip:hover { background: rgba(0,212,255,0.15); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,212,255,0.2); }
-
-.hero-cta { animation: fadeDown 0.8s 0.75s ease both; }
-.btn-explore {
-  padding: 15px 44px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-family: 'Cairo', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s;
-  box-shadow: 0 4px 30px rgba(0,212,255,0.3);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  position: relative;
-  overflow: hidden;
-}
-.btn-explore::before {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%;
-  width: 100%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transition: left 0.6s;
-}
-.btn-explore:hover::before { left: 100%; }
-.btn-explore:hover { transform: translateY(-3px); box-shadow: 0 8px 44px rgba(0,212,255,0.5); }
-
-.scroll-hint {
-  position: absolute;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--muted);
-  font-size: 0.75rem;
-  animation: bounce 2s infinite;
-  z-index: 2;
-}
-@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
-
-.hero::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  animation: scan 5s linear infinite;
-  opacity: 0.4;
-  z-index: 1;
-}
-@keyframes scan { 0%{top:0%} 100%{top:100%} }
 
 /* ===== PROJECTS SECTION ===== */
 .projects-wrap {
@@ -264,11 +163,11 @@ nav {
   align-items: center;
   gap: 8px;
   padding: 5px 16px;
-  border: 1px solid rgba(0,212,255,0.25);
+  border: 1px solid rgba(56,182,255,0.25);
   border-radius: 100px;
   font-size: 0.75rem;
   color: var(--accent);
-  background: rgba(0,212,255,0.05);
+  background: rgba(56,182,255,0.05);
   margin-bottom: 18px;
   letter-spacing: 1px;
 }
@@ -315,7 +214,7 @@ nav {
   text-align: right;
 }
 .search-box input::placeholder { color: var(--muted); }
-.search-box input:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,212,255,0.1); }
+.search-box input:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(56,182,255,0.1); }
 .search-icon {
   position: absolute;
   left: 14px; top: 50%;
@@ -342,7 +241,7 @@ nav {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--bg);
-  box-shadow: 0 0 14px rgba(0,212,255,0.3);
+  box-shadow: 0 0 14px rgba(56,182,255,0.3);
 }
 
 .projects-count { font-size: 0.78rem; color: var(--muted); margin-bottom: 24px; text-align: center; }
@@ -368,7 +267,7 @@ nav {
 .project-card:hover {
   border-color: var(--border-hover);
   transform: translateY(-6px);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(56,182,255,0.08);
 }
 @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 
@@ -398,8 +297,8 @@ nav {
 .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag {
   padding: 3px 10px;
-  background: rgba(0,212,255,0.07);
-  border: 1px solid rgba(0,212,255,0.15);
+  background: rgba(56,182,255,0.07);
+  border: 1px solid rgba(56,182,255,0.15);
   border-radius: 100px;
   font-size: 0.68rem;
   color: var(--accent);
@@ -473,7 +372,7 @@ nav {
   background: var(--accent); box-shadow: 0 0 8px var(--accent);
 }
 .modal-title { font-size: 1.4rem; font-weight: 900; margin-bottom: 16px; line-height: 1.4; }
-.modal-desc { color: #ffffff; font-size: 0.92rem; line-height: 1.9; margin-bottom: 24px; text-align: justify; text-align-last: right; }
+.modal-desc { color: #d6ebff; font-size: 0.92rem; line-height: 1.9; margin-bottom: 24px; text-align: justify; text-align-last: right; }
 .modal-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .youtube-wrap {
   position: relative; padding-bottom: 56.25%; height: 0;
@@ -493,33 +392,8 @@ nav {
 .btn-yt:hover { background: rgba(255,0,0,0.2); border-color: #ff4444; }
 .btn-ig { background: rgba(225,48,108,0.1); border: 1px solid rgba(225,48,108,0.3); color: #e1306c; }
 .btn-ig:hover { background: rgba(225,48,108,0.2); border-color: #e1306c; }
-.btn-pres { background: rgba(184,242,64,0.1); border: 1px solid rgba(184,242,64,0.35); color: #b8f240; }
-.btn-pres:hover { background: rgba(184,242,64,0.2); border-color: #b8f240; }
-
-/* ===== SECONDARY HERO BUTTON ===== */
-.hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-.btn-secondary {
-  padding: 14px 36px;
-  background: transparent;
-  color: var(--accent3);
-  border: 1px solid rgba(6,255,165,0.35);
-  border-radius: 8px;
-  font-family: 'Cairo', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  transition: all 0.3s;
-}
-.btn-secondary:hover {
-  background: rgba(6,255,165,0.08);
-  border-color: var(--accent3);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(6,255,165,0.2);
-}
+.btn-pres { background: rgba(143,220,255,0.1); border: 1px solid rgba(143,220,255,0.35); color: #8fdcff; }
+.btn-pres:hover { background: rgba(143,220,255,0.2); border-color: #8fdcff; }
 
 /* ===== SOCIAL FOOTER ===== */
 .social-section {
@@ -579,9 +453,7 @@ footer {
 .footer-logo { font-family: 'Orbitron', monospace; font-size: 0.9rem; color: var(--accent); letter-spacing: 2px; margin-bottom: 8px; }
 .footer-copy { font-size: 0.72rem; color: var(--muted); }
 
-@keyframes fadeDown { from{opacity:0;transform:translateY(-24px)} to{opacity:1;transform:translateY(0)} }
-
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reel { height: auto; } .reel-pin { position: relative; } }
 
 @media (max-width: 600px) {
   nav { padding: 14px 20px; }
@@ -596,43 +468,32 @@ footer {
 </head>
 <body>
 
-<canvas id="particles"></canvas>
-
-<!-- NAV -->
 <nav>
   <a href="#" class="logo" onclick="goHome();return false;">TECHNO<span>LOUAY</span></a>
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg><span>تشغيل الموسيقا</span></button>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
+  <div class="media" id="heroMedia"><video id="heroVideo" poster="assets/film/hero-poster.jpg" muted loop playsinline preload="metadata" aria-label="روبوت بشري تعمل حوله ذراعان آليتان"></video><video id="introVideo" muted playsinline preload="none" aria-hidden="true"></video><div class="cut"></div></div>
   <div class="hero-content">
-    <div class="hero-badge"><span class="spark">💡</span> أكاديمية الإبداع الهندسي والتكنولوجيا</div>
-    <h1 class="hero-title">
-      <span class="welcome">مرحباً بك في</span>
-      <span class="brand">TechnoLouay Academy</span>
-    </h1>
-    <p class="hero-desc">
-      أكاديمية رائدة في <strong>دعم الإبداع الهندسي</strong> والتطبيق العملي للمشاريع التكنولوجية.
-      نختص في تصميم وتنفيذ مشاريع التخرج الجامعية، وتقديم تدريب متقدم في:
-    </p>
-    <div class="hero-tech">
-      <span class="tech-chip">Arduino</span>
-      <span class="tech-chip">ESP32</span>
-      <span class="tech-chip">PLC</span>
-      <span class="tech-chip">AI</span>
-    </div>
+    <h1 class="hero-title"><span class="brand">Techno <b>Louay</b> <i>Academy</i></span></h1>
+    <p class="hero-desc">نصمّم وننفّذ مشاريع التخرج الهندسية، وندرّب عملياً على Arduino وESP32 وPLC والذكاء الاصطناعي.</p>
     <div class="hero-cta">
-      <a href="#projects" class="btn-explore">🚀 استعرض المشاريع</a>
-      <a href="courses.html" class="btn-secondary">🎓 الدورات التدريبية</a>
-      <a href="verify.html" class="btn-secondary">📜 تحقق من شهادة</a>
+      <a href="#projects" class="btn-explore">استعرض المشاريع</a>
+      <a href="courses.html" class="btn-secondary">الدورات التدريبية</a>
+      <a href="verify.html" class="btn-secondary">تحقق من شهادة</a>
     </div>
   </div>
+</section>
 
-  <div class="scroll-hint">↓ استكشف مشاريعنا</div>
+<section class="reel" data-frames="arm" data-count="95">
+  <div class="reel-pin"><div class="media"><img src="assets/film/arm/000.webp" alt="ذراع آلية تتحرك بدقة" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+    <div class="reel-text"><h2>أذرع تتحرك بدقة</h2><p>مشاريع ميكاترونكس من التصميم إلى التشغيل.</p><a class="btn-secondary" onclick="document.getElementById('projects').scrollIntoView()" href="#cat-mechatronics">مشاريع الميكاترونكس</a></div></div>
+</section>
+<section class="reel" data-frames="dog" data-count="119">
+  <div class="reel-pin"><div class="media"><img src="assets/film/dog/000.webp" alt="روبوت رباعي الأرجل يمشي" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+    <div class="reel-text"><h2>آلات ترى وتقرر</h2><p>روبوتات وطائرات مسيّرة تعمل بالذكاء الاصطناعي.</p><a class="btn-secondary" onclick="document.getElementById('projects').scrollIntoView()" href="#cat-ai">مشاريع الذكاء الاصطناعي</a></div></div>
 </section>
 
 <!-- PROJECTS -->
@@ -664,6 +525,7 @@ footer {
       <p>لا توجد مشاريع في هذه الفئة حالياً</p>
     </div>
   </div>
+  <div class="more-wrap" id="moreWrap" hidden><button class="btn-secondary" type="button" onclick="showMore()">عرض المزيد من المشاريع</button></div>
 </section>
 
 <!-- MODAL -->
@@ -700,13 +562,15 @@ footer {
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">TECHNOLOUAY</div>
-  <div class="footer-copy">© 2025 TechnoLouay Academy · جميع الحقوق محفوظة</div>
+  <div class="footer-copy">© 2025 TechnoLouay Academy · جميع الحقوق محفوظة · <a href="credits.txt" style="color:inherit">مصادر نماذج الروبوتات</a></div>
 </footer>
 
 <script>
 let allProjects = [];
 let currentFilter = 'الكل';
 let openModalId = null;
+const PAGE = 12;
+let shown = PAGE, lastList = [];
 const catIcons = { 'طبية':'🏥','ميكاترونكس':'🤖','ذكاء اصطناعي':'🧠','طاقة':'⚡','حواسيب':'💻' };
 function getCatIcon(c){ return catIcons[c] || '🔧'; }
 // category can be a single string OR an array of categories
@@ -766,17 +630,25 @@ function filterProjects() {
       (p.tags && p.tags.some(t => t.toLowerCase().includes(q)))
     );
   }
+  shown = PAGE;
   renderProjects(filtered);
 }
+function showMore() {
+  const from = shown;
+  shown += PAGE;
+  renderProjects(lastList, from);
+}
 
-function renderProjects(projects) {
+function renderProjects(projects, from = 0) {
+  lastList = projects;
+  document.getElementById('moreWrap').hidden = projects.length <= shown;
   const grid = document.getElementById('projectsGrid');
   document.getElementById('countNum').textContent = projects.length;
   if (projects.length === 0) {
     grid.innerHTML = `<div class="no-results show"><div class="no-results-icon">🔭</div><p>لا توجد مشاريع مطابقة</p></div>`;
     return;
   }
-  grid.innerHTML = projects.map((p, i) => `
+  const html = projects.slice(from, shown).map((p, i) => `
     <div class="project-card" onclick="openModal(${p.id})" style="animation-delay:${i*0.06}s">
       ${p.images && p.images[0]
         ? `<img class="card-img" src="${p.images[0]}" alt="${p.title}" loading="lazy">`
@@ -793,6 +665,7 @@ function renderProjects(projects) {
         <span class="card-arrow">← عرض التفاصيل</span>
       </div>
     </div>`).join('');
+  if (from) grid.insertAdjacentHTML('beforeend', html); else grid.innerHTML = html;
 }
 
 function getYoutubeId(url) {
@@ -861,37 +734,6 @@ function goHome() {
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-// Particles
-const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
-let particles = [];
-function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-resize();
-window.addEventListener('resize', resize);
-function initParticles() {
-  particles = [];
-  const count = Math.min(60, Math.floor(window.innerWidth / 20));
-  for (let i = 0; i < count; i++) {
-    particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx:(Math.random()-0.5)*0.4, vy:(Math.random()-0.5)*0.4, r: Math.random()*1.8+0.5 });
-  }
-}
-initParticles();
-function draw() {
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  particles.forEach((p,i) => {
-    p.x += p.vx; p.y += p.vy;
-    if (p.x<0||p.x>canvas.width) p.vx*=-1;
-    if (p.y<0||p.y>canvas.height) p.vy*=-1;
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle='rgba(0,212,255,0.5)'; ctx.fill();
-    for (let j=i+1;j<particles.length;j++){
-      const q=particles[j]; const d=Math.hypot(p.x-q.x,p.y-q.y);
-      if (d<120){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle=`rgba(0,212,255,${0.12*(1-d/120)})`; ctx.lineWidth=0.5; ctx.stroke(); }
-    }
-  });
-  requestAnimationFrame(draw);
-}
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
-
 // Open project from URL hash (e.g. #project-5)
 // أو قسم (e.g. #cat-medical) — وزر الرجوع يغلق نافذة المشروع
 function route(scrollToCat) {
@@ -918,6 +760,7 @@ async function init() {
 }
 init();
 </script>
+<script src="assets/cinema.js" defer></script>
 
 </body>
 </html>
