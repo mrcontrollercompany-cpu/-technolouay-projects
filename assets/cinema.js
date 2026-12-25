@@ -7,7 +7,8 @@
 
   // ---------- الموسيقا (0-16 ثانية افتتاحية، ثم 16-32 تتكرر) ----------
   const DROP = 8, LOOP = 16, END = 32;
-  let ctx, gain, src, pack, bufP, on = false, starting = false, t0 = 0, offset = 0, film = false;
+  let ctx, gain, src, pack, bufP, on = false, starting = false, t0 = 0, offset = 0, film = false, decide;
+  const decided = new Promise(r => decide = r); // هل سيُعرض الفيلم؟ الموسيقا تنتظر الجواب لتبدأ معه
   const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
   // JSON بدل mp3 لأن برامج التحميل (مثل IDM) تعترض ملفات الصوت
   const fetchMusic = () => pack ||= fetch('assets/film/music.json').then(r => r.json()).catch(e => { pack = null; throw e; });
@@ -20,7 +21,7 @@
     try {
       context(); await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 400))]);
       if (ctx.state !== 'running') return false;
-      const buf = await decode(); if (!gain) { gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination); }
+      const buf = await decode(); await decided; if (!gain) { gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination); }
       const at = film ? intro.currentTime : DROP, pad = Math.max(0, buf.duration - END) / 2;
       src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = LOOP + pad; src.loopEnd = END + pad;
       src.connect(gain); src.start(0, at + pad); t0 = ctx.currentTime; offset = at; on = true; level(); label(); return true;
@@ -44,32 +45,38 @@
   }
 
   // ---------- فيديو الواجهة: الفيلم مرة في الجلسة ثم المشهد المتكرر ----------
-  let visible = true, seen; try { seen = sessionStorage.getItem('tl-film'); } catch {}
-  const playHero = () => { if (!reduced && !save) hero.play().catch(() => {}); };
-  if (!save) hero.src = `assets/film/hero${size}.mp4`;
+  let visible = true, settled = false, seen; try { seen = sessionStorage.getItem('tl-film'); } catch {}
+  const playHero = () => { loadHero(); if (!reduced && !save) hero.play().catch(() => {}); };
+  const loadHero = () => { if (!save && !hero.src) hero.src = `assets/film/hero${size}.mp4`; };
   // إن انقطع تحميل فيديو الواجهة نعيد طلبه
   let heroTry = 0;
   hero.addEventListener('error', () => { if (save || heroTry >= 5) return; setTimeout(() => { hero.load(); if (!film && visible) playHero(); }, 500 * ++heroTry); });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (film) return; visible ? playHero() : hero.pause(); }).observe(hero);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (film || !settled) return; visible ? playHero() : hero.pause(); }).observe(hero);
   function endFilm(flash) {
     if (!film) return; film = false; intro.pause(); playHero(); intro.style.transition = 'none'; intro.classList.remove('on');
     if (flash) $('.cut').animate([{ opacity: .6 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' });
     setTimeout(() => intro.remove(), 200);
   }
+  const settle = () => { settled = true; decide(); };
   if (!seen && !location.hash && !reduced && !save) (async () => {
-    intro.src = `assets/film/intro${size}.mp4`; intro.preload = 'auto'; let ok = false;
-    for (let i = 0; i < 4 && !ok; i++) try { if (i) { await new Promise(r => setTimeout(r, 350 * i)); intro.load(); } await intro.play(); ok = true; } catch {}
-    if (!ok) return intro.remove();
+    // نحمّل الفيلم كاملاً أولاً حتى لا يتقطع؛ إن لم يجهز خلال 3 ثوانٍ ندخل الواجهة مباشرة
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 3000); let url;
+    for (let i = 0; i < 4 && !url && !stop.signal.aborted; i++) try {
+      if (i) await new Promise(r => setTimeout(r, 250 * i));
+      const res = await fetch(`assets/film/intro${size}.mp4`, { signal: stop.signal }); if (!res.ok) throw 0;
+      url = URL.createObjectURL(await res.blob());
+    } catch {}
+    clearTimeout(t);
+    try { if (!url || scrollY > innerHeight * .5) throw 0; intro.src = url; await intro.play(); } catch { intro.remove(); settle(); return playHero(); }
     try { sessionStorage.setItem('tl-film', '1'); } catch {}
-    film = true; hero.pause(); hero.currentTime = 0; intro.classList.add('on');
-    if (on) { src.stop(); on = false; await musicOn(); } // بدأ الصوت قبل الصورة: نوحّد البداية
+    film = true; intro.classList.add('on'); settle(); loadHero();
     (function tick() {
       if (!film) return;
       if (on && position() < DROP) intro.playbackRate = 1 + Math.max(-.12, Math.min(.12, (position() - intro.currentTime) * .5));
       if (intro.ended || intro.currentTime >= 7.96 || (on && position() >= DROP)) return endFilm(visible);
       requestAnimationFrame(tick);
     })();
-  })(); else { intro.remove(); playHero(); }
+  })(); else { intro.remove(); settle(); playHero(); }
 
   // ---------- مشاهد يتحكم بها التمرير ----------
   const nav = $('nav');
