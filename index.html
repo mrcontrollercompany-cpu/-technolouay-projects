@@ -118,16 +118,20 @@ nav.solid { background: linear-gradient(rgba(3,5,10,.96) 55%, rgba(3,5,10,.75) 8
 .sound-btn[aria-pressed=true] .waves { opacity: 1; }
 
 /* ===== مشاهد التمرير ===== */
-.reel { position: relative; z-index: 1; height: 220vh; background: #020409; }
-.reel-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.reel { position: relative; z-index: 1; background: #020409; }
+.reel-pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
 .reel .media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to left, rgba(2,4,9,.78), transparent 42%), linear-gradient(to top, #050810, transparent 30%, transparent 78%, #050810); }
-.reel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.reel-text { position: absolute; z-index: 2; bottom: 12vh; right: max(40px, calc((100vw - 1360px) / 2)); max-width: 520px; will-change: opacity, transform; }
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-text { position: absolute; z-index: 2; bottom: 12vh; right: max(40px, calc((100vw - 1360px) / 2)); max-width: 520px; transition: opacity .9s ease-out, transform .9s cubic-bezier(.16,.8,.24,1); }
+.reel-text.out { opacity: 0; transform: translateY(40px); }
 .reel-text h2 { font-size: clamp(1.8rem, 4.2vw, 3.6rem); font-weight: 900; line-height: 1.25; margin-bottom: 10px; color: #5cbcff; }
-.reel[data-frames=dog] .reel-text h2 { color: #8fdcff; }
+.reel[data-film=dog] .reel-text h2 { color: #8fdcff; }
 .reel-text p { color: #b4dafc; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.9; margin-bottom: 20px; }
 .reel-text a { display: inline-block; }
 
+@media (min-width: 901px) {
+  .reel video { transform: translateX(-11%); -webkit-mask-image: linear-gradient(to left, transparent, #000 22%); mask-image: linear-gradient(to left, transparent, #000 22%); }
+}
 @media (max-width: 900px) {
   #introVideo { object-position: 44% 50% !important; }
   .hero { align-items: flex-end; padding: 80px 20px 44px; }
@@ -141,8 +145,11 @@ nav.solid { background: linear-gradient(rgba(3,5,10,.96) 55%, rgba(3,5,10,.75) 8
   .btn-explore { flex: 1 1 100%; text-align: center; }
   .btn-secondary { flex: 1 1 40%; text-align: center; padding-inline: 12px; }
   .more-wrap .btn-secondary, .reel-text .btn-secondary { padding-inline: 28px; }
-  .reel-text { right: 20px; left: 20px; bottom: 14vh; }
-  .reel .media::after { background: linear-gradient(to top, #050810, transparent 18%); }
+  .reel-pin { height: auto; padding: 84px 0 56px; }
+  .reel .media { position: relative; inset: auto; }
+  .reel video { position: static; display: block; height: auto; aspect-ratio: 720 / 612; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 82%, transparent); }
+  .reel-text { position: relative; right: auto; bottom: auto; margin: 8px 20px 0; }
+  .reel .media::after { display: none; }
   #soundBtn { padding: 6px 12px; }
   #soundBtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
@@ -453,7 +460,7 @@ footer {
 .footer-logo { font-family: 'Orbitron', monospace; font-size: 0.9rem; color: var(--accent); letter-spacing: 2px; margin-bottom: 8px; }
 .footer-copy { font-size: 0.72rem; color: var(--muted); }
 
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reel { height: auto; } .reel-pin { position: relative; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 @media (max-width: 600px) {
   nav { padding: 14px 20px; }
@@ -487,12 +494,12 @@ footer {
   </div>
 </section>
 
-<section class="reel" data-frames="arm" data-count="95">
-  <div class="reel-pin"><div class="media"><img src="assets/film/arm/000.webp" alt="ذراع آلية تتحرك بدقة" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+<section class="reel" data-film="arm">
+  <div class="reel-pin"><div class="media"><video muted loop playsinline preload="none" aria-label="ذراع آلية تتحرك بدقة"></video></div>
     <div class="reel-text"><h2>أذرع تتحرك بدقة</h2><p>مشاريع ميكاترونكس من التصميم إلى التشغيل.</p><a class="btn-secondary" onclick="document.getElementById('projects').scrollIntoView()" href="#cat-mechatronics">مشاريع الميكاترونكس</a></div></div>
 </section>
-<section class="reel" data-frames="dog" data-count="119">
-  <div class="reel-pin"><div class="media"><img src="assets/film/dog/000.webp" alt="روبوت رباعي الأرجل يمشي" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+<section class="reel" data-film="dog">
+  <div class="reel-pin"><div class="media"><video muted loop playsinline preload="none" aria-label="روبوت رباعي الأرجل يمشي"></video></div>
     <div class="reel-text"><h2>آلات ترى وتقرر</h2><p>روبوتات وطائرات مسيّرة تعمل بالذكاء الاصطناعي.</p><a class="btn-secondary" onclick="document.getElementById('projects').scrollIntoView()" href="#cat-ai">مشاريع الذكاء الاصطناعي</a></div></div>
 </section>
 
